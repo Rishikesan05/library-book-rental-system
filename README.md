@@ -67,41 +67,55 @@ git clone https://github.com/Rishikesan05/library-book-rental-system.git
 cd library-book-rental-system
 ```
 
-### 2. Backend Setup & Configuration
+### 2. Setup Backend & Create `.env`
 
 ```bash
 cd backend
-cp .env.example .env
 npm install
 ```
 
-Update `backend/.env` with your MongoDB URI and JWT secret:
+Create a file named `backend/.env` (or copy `backend/.env.example`) and add:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/library_book_rental
-JWT_SECRET=your_jwt_secret
+JWT_SECRET=library_rental_secret_key
+JWT_EXPIRES_IN=7d
 FLAT_RENTAL_FEE=250
 RENTAL_DURATION_DAYS=14
 CLIENT_URL=http://localhost:5173
-
-# Optional SMTP (leave blank to auto-use Nodemailer Ethereal test inbox)
 SMTP_HOST=
 SMTP_PORT=587
+SMTP_SECURE=false
 SMTP_USER=
 SMTP_PASS=
+SMTP_FROM="Library Book Rental <no-reply@libraryrental.local>"
 ```
 
-Seed the 24 demo books (with GridFS covers) and start the API server:
+*(Leave the `SMTP_*` fields blank to automatically test rental confirmation emails via Nodemailer's Ethereal preview link.)*
+
+### 3. Run Database (MongoDB)
+
+Make sure MongoDB is running locally on port `27017` (or replace `MONGO_URI` with your MongoDB Atlas URI). If MongoDB is not installed locally, start the included local database in a separate terminal inside `backend`:
+
+```bash
+npm run db
+```
+
+### 4. Seed Demo Books & Run Backend
+
+Inside the `backend` folder, run the seed script once to load the 24 demo books and GridFS cover images, then start the server:
 
 ```bash
 npm run seed
 npm run dev
 ```
 
-### 3. Frontend Setup
+Backend runs at `http://localhost:5000`.
 
-In a new terminal:
+### 5. Run Frontend
+
+Open a new terminal in the `frontend` folder:
 
 ```bash
 cd frontend
